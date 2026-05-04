@@ -84,7 +84,7 @@ h3,
 }
 
 h1 {
-  font-size: clamp(3rem, 7vw, 5.8rem);
+  font-size: clamp(1.5rem, 3.5vw, 2.9rem);
   max-width: 12ch;
 }
 
@@ -127,19 +127,20 @@ p {
 
 .brand img,
 .footer-brand img {
-  width: 68px;
-  height: 68px;
+  width: 88px;
+  height: 88px;
   object-fit: contain;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.12);
-  padding: 4px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.18);
+  padding: 6px;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.22);
 }
 
 .brand strong,
 .footer-brand strong {
   display: block;
   font-family: "Barlow Condensed", sans-serif;
-  font-size: 1.85rem;
+  font-size: 1.55rem;
   line-height: 1;
   text-transform: uppercase;
 }
@@ -190,6 +191,13 @@ p {
   padding: 72px 0 96px;
 }
 
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
 .hero::before,
 .hero::after {
   content: "";
@@ -214,6 +222,72 @@ p {
   background: rgba(24, 198, 78, 0.16);
 }
 
+.hero-orb,
+.hero-grid-glow,
+.hero-beam {
+  position: absolute;
+  display: block;
+}
+
+.hero-orb {
+  border-radius: 50%;
+  filter: blur(12px);
+  opacity: 0.75;
+  animation: floatOrb 14s ease-in-out infinite;
+}
+
+.hero-orb-1 {
+  top: 4%;
+  left: 8%;
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(circle, rgba(52, 181, 255, 0.85) 0%, rgba(52, 181, 255, 0.08) 66%, transparent 100%);
+}
+
+.hero-orb-2 {
+  top: 18%;
+  right: 12%;
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, rgba(255, 210, 63, 0.46) 0%, rgba(255, 210, 63, 0.05) 62%, transparent 100%);
+  animation-delay: -4s;
+  animation-duration: 18s;
+}
+
+.hero-orb-3 {
+  bottom: -40px;
+  left: 38%;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(18, 214, 86, 0.26) 0%, rgba(18, 214, 86, 0.04) 62%, transparent 100%);
+  animation-delay: -8s;
+  animation-duration: 16s;
+}
+
+.hero-grid-glow {
+  inset: 10% 6% 8%;
+  border-radius: 38px;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(circle at 68% 36%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.85) 34%, transparent 76%);
+  opacity: 0.35;
+  transform: perspective(900px) rotateX(72deg);
+  transform-origin: center top;
+}
+
+.hero-beam {
+  top: -12%;
+  right: 16%;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.22) 0%, rgba(47, 154, 255, 0.16) 28%, rgba(47, 154, 255, 0.03) 58%, transparent 76%);
+  filter: blur(8px);
+  animation: pulseBeam 8s ease-in-out infinite;
+}
+
 .hero-grid,
 .section-grid,
 .contact-grid,
@@ -225,6 +299,14 @@ p {
 .hero-grid {
   grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr);
   align-items: center;
+}
+
+.hero-copy {
+  margin-top: -24px;
+}
+
+.hero-brand-mobile {
+  display: none;
 }
 
 .hero-text {
@@ -312,6 +394,51 @@ p {
   border-radius: var(--radius);
 }
 
+.hero-logo-showcase {
+  display: grid;
+  gap: 22px;
+  justify-items: center;
+  text-align: center;
+}
+
+.hero-logo-ring {
+  width: min(100%, 320px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.26), transparent 38%),
+    linear-gradient(180deg, rgba(255, 210, 63, 0.9), rgba(0, 70, 213, 0.9));
+  box-shadow:
+    0 24px 50px rgba(0, 0, 0, 0.3),
+    0 0 0 10px rgba(255, 255, 255, 0.08);
+  animation: logoHalo 9s ease-in-out infinite;
+}
+
+.hero-logo-ring img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  padding: 16px;
+}
+
+.hero-logo-copy h2 {
+  margin-top: 14px;
+}
+
+.hero-logo-copy h2 span {
+  color: #fff178;
+}
+
+.hero-logo-copy p {
+  margin-top: 12px;
+  color: #dfeeff;
+}
+
 .hero-badge {
   display: inline-block;
   padding: 8px 14px;
@@ -350,11 +477,19 @@ p {
   grid-template-columns: repeat(3, 1fr);
 }
 
+.hero-mini-grid-promos {
+  grid-template-columns: repeat(2, 1fr);
+}
+
 .hero-mini-grid article {
   padding: 14px;
   border-radius: 18px;
   background: rgba(0, 0, 0, 0.14);
   text-align: center;
+}
+
+.hero-mini-featured {
+  background: linear-gradient(180deg, rgba(255, 210, 63, 0.22), rgba(255, 59, 48, 0.16));
 }
 
 .hero-mini-grid strong {
@@ -660,12 +795,64 @@ p {
   transform: translateY(0);
 }
 
+.site-menu.is-open {
+  display: flex;
+}
+
 .delay-1 {
   transition-delay: 0.1s;
 }
 
 .delay-2 {
   transition-delay: 0.2s;
+}
+
+@keyframes floatOrb {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -20px, 0) scale(1.08);
+  }
+}
+
+@keyframes pulseBeam {
+  0%,
+  100% {
+    transform: scale(0.96);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.9;
+  }
+}
+
+@keyframes logoHalo {
+  0%,
+  100% {
+    transform: translateY(0);
+    box-shadow:
+      0 24px 50px rgba(0, 0, 0, 0.3),
+      0 0 0 10px rgba(255, 255, 255, 0.08);
+  }
+  50% {
+    transform: translateY(-8px);
+    box-shadow:
+      0 34px 62px rgba(0, 0, 0, 0.34),
+      0 0 0 14px rgba(255, 255, 255, 0.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-orb,
+  .hero-beam,
+  .hero-logo-ring,
+  .reveal {
+    animation: none;
+    transition: none;
+  }
 }
 
 @media (max-width: 980px) {
@@ -685,6 +872,11 @@ p {
 
   .promo-grid {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .hero-grid-glow {
+    inset: 18% 8% 10%;
+    transform: perspective(800px) rotateX(76deg);
   }
 
   .final-cta-box,
@@ -719,12 +911,17 @@ p {
     border: 1px solid rgba(255, 255, 255, 0.08);
   }
 
-  .site-menu.is-open {
-    display: flex;
-  }
-
   .hero {
     padding-top: 44px;
+  }
+
+  .hero-copy {
+    margin-top: -12px;
+  }
+
+  .hero-grid-glow,
+  .hero-beam {
+    opacity: 0.55;
   }
 
   .hero-mini-grid,
@@ -751,12 +948,30 @@ p {
 
   .brand strong,
   .footer-brand strong {
-    font-size: 1.55rem;
+    font-size: 1.35rem;
   }
 
   .brand img,
   .footer-brand img {
-    width: 58px;
-    height: 58px;
+    width: 78px;
+    height: 78px;
+  }
+
+  .hero-brand-mobile {
+    display: block;
+    margin-bottom: 18px;
+  }
+
+  .hero-brand-mobile img {
+    width: min(100%, 220px);
+    margin: 0 auto;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.18);
+    padding: 10px;
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.24);
+  }
+
+  .hero-logo-ring {
+    width: min(100%, 240px);
   }
 }
