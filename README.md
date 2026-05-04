@@ -1,4 +1,4 @@
-# Landing Page - Soluções Digitais Informática
+﻿# Landing Page - Soluções Digitais Informática
 
 Projeto estático em `HTML + CSS + JavaScript` para captação de leads via formulário e WhatsApp.
 
@@ -8,34 +8,29 @@ Projeto estático em `HTML + CSS + JavaScript` para captação de leads via form
 landingPage-QueroMeuDocumento/
 |-- assets/
 |   |-- logo.jpeg
+|-- CNAME
+|-- .nojekyll
 |-- index.html
 |-- style.css
 |-- script.js
 |-- README.md
 ```
 
-## Como ativar o formulário com EmailJS
+## Formulário com Formspree
 
-1. Crie uma conta em `https://www.emailjs.com/`.
-2. Cadastre o email de destino `queromeudocumento@gmail.com`.
-3. Crie um `Email Service`.
-4. Crie um `Email Template`.
-5. No arquivo `script.js`, preencha:
+O formulário já está integrado com o endpoint:
 
-```js
-const emailJsConfig = {
-  publicKey: "SUA_PUBLIC_KEY",
-  serviceId: "SEU_SERVICE_ID",
-  templateId: "SEU_TEMPLATE_ID"
-};
+```text
+https://formspree.io/f/mykoeoba
 ```
 
-6. No template do EmailJS, use variáveis como:
-   - `{{name}}`
-   - `{{email}}`
-   - `{{phone}}`
-   - `{{message}}`
-   - `{{to_email}}`
+Configuração atual:
+
+- `method="POST"`
+- envio assíncrono com `fetch`
+- sem recarregar a página
+- feedback visual de envio, sucesso e erro
+- compatível com GitHub Pages
 
 ## Deploy no GitHub Pages
 
@@ -95,6 +90,43 @@ git push -u origin main
    - `Folder`: `/ (root)`
 5. Clique em `Save`.
 
+### 4.1. Configurar o domínio customizado
+
+Este repositório já pode versionar o arquivo `CNAME` com:
+
+```text
+queromeudocumento.cacnexus.com
+```
+
+No GitHub:
+
+1. Abra `Settings > Pages`.
+2. Confirme que o campo `Custom domain` está com `queromeudocumento.cacnexus.com`.
+3. Salve e aguarde a emissão/validação do certificado HTTPS.
+
+Importante:
+
+- Se hoje a página `viagem` está abrindo quando você acessa `queromeudocumento.cacnexus.com`, quase sempre isso significa que o domínio ainda está configurado no repositório antigo ou o DNS ainda aponta para a publicação antiga.
+- Um mesmo subdomínio do GitHub Pages deve ficar vinculado a apenas um site por vez.
+- Remova `queromeudocumento.cacnexus.com` do `Settings > Pages` do projeto `viagem`, se ele estiver cadastrado lá.
+- Depois deixe o domínio configurado somente neste repositório.
+
+### 4.2. Configurar DNS
+
+Para subdomínio, crie ou ajuste um registro:
+
+```text
+Tipo: CNAME
+Host/Nome: queromeudocumento
+Destino: <seu-usuario-ou-organizacao>.github.io
+```
+
+Exemplo:
+
+```text
+queromeudocumento.cacnexus.com -> cacnexus.github.io
+```
+
 ### 5. Descobrir a URL final
 
 Depois de alguns minutos, o GitHub Pages vai publicar o site.
@@ -115,5 +147,5 @@ https://carloscosta.github.io/solucoes-digitais-informatica/
 
 - A logo atual do projeto está em `assets/logo.jpeg`.
 - O site funciona como página estática.
-- O formulário só envia quando o EmailJS estiver configurado.
+- O formulário envia diretamente pelo Formspree, sem backend.
 - O botão de WhatsApp já está ativo com o número `(61) 98118-4389`.

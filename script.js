@@ -1,26 +1,21 @@
-const emailJsConfig = {
-  publicKey: "COLOQUE_SUA_PUBLIC_KEY_AQUI",
-  serviceId: "COLOQUE_SEU_SERVICE_ID_AQUI",
-  templateId: "COLOQUE_SEU_TEMPLATE_ID_AQUI"
-};
-
-const form = document.querySelector("#contact-form");
+const form = document.querySelector("#form-contato");
 const statusMessage = document.querySelector("#form-status");
-const phoneInput = document.querySelector("#phone");
+const phoneInput = document.querySelector("#telefone");
+const submitButton = document.querySelector("#form-submit");
 const navToggle = document.querySelector(".nav-toggle");
 const siteMenu = document.querySelector(".site-menu");
 const revealElements = document.querySelectorAll(".reveal");
 
-const emailJsReady = typeof emailjs !== "undefined" &&
-  !Object.values(emailJsConfig).some((value) => value.startsWith("COLOQUE"));
-
-if (emailJsReady) {
-  emailjs.init({ publicKey: emailJsConfig.publicKey });
-}
-
 const setStatus = (message, type = "") => {
+  if (!statusMessage) return;
   statusMessage.textContent = message;
   statusMessage.className = `form-status ${type}`.trim();
+};
+
+const setSubmitting = (isSubmitting) => {
+  if (!submitButton) return;
+  submitButton.disabled = isSubmitting;
+  submitButton.textContent = isSubmitting ? "Enviando..." : "Enviar mensagem";
 };
 
 const normalizePhone = (value) => {
@@ -66,34 +61,31 @@ if (form) {
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    const formData = new FormData(form);
-    const payload = {
-      name: formData.get("name")?.toString().trim(),
-      email: formData.get("email")?.toString().trim(),
-      phone: formData.get("phone")?.toString().trim(),
-      message: formData.get("message")?.toString().trim(),
-      to_email: "queromeudocumento@gmail.com"
-    };
+    if (!form.reportValidity()) return;
 
-    if (!payload.name || !payload.email || !payload.phone || !payload.message) {
-      setStatus("Preencha todos os campos antes de enviar.", "is-error");
-      return;
-    }
-
-    if (!emailJsReady) {
-      setStatus("Configure a public key, o service ID e o template ID do EmailJS no arquivo script.js para ativar o envio.", "is-error");
-      return;
-    }
-
-    setStatus("Enviando sua mensagem...");
+    setSubmitting(true);
+    setStatus("Enviando...");
 
     try {
-      await emailjs.send(emailJsConfig.serviceId, emailJsConfig.templateId, payload);
+      const response = await fetch(form.action, {
+        method: "POST",
+        headers: {
+          Accept: "application/json"
+        },
+        body: new FormData(form)
+      });
+
+      if (!response.ok) {
+        throw new Error(`Formspree returned ${response.status}`);
+      }
+
       form.reset();
-      setStatus("Mensagem enviada com sucesso. Em breve entraremos em contato.", "is-success");
+      setStatus("Mensagem enviada com sucesso!", "is-success");
     } catch (error) {
-      setStatus("Não foi possível enviar agora. Tente novamente ou chame no WhatsApp.", "is-error");
-      console.error("EmailJS error:", error);
+      console.error("Formspree error:", error);
+      setStatus("Erro ao enviar. Tente novamente.", "is-error");
+    } finally {
+      setSubmitting(false);
     }
   });
 }

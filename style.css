@@ -711,6 +711,7 @@ p {
   background: rgba(255, 255, 255, 0.08);
   color: var(--white);
   outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
 .form-field input::placeholder,
@@ -722,6 +723,7 @@ p {
 .form-field textarea:focus {
   border-color: rgba(255, 210, 63, 0.7);
   box-shadow: 0 0 0 4px rgba(255, 210, 63, 0.12);
+  background: rgba(5, 87, 225, 0.22);
 }
 
 .form-note,
@@ -730,12 +732,20 @@ p {
   font-size: 0.95rem;
 }
 
+.contact-form .btn[disabled] {
+  cursor: wait;
+  opacity: 0.8;
+  filter: saturate(0.85);
+}
+
 .form-status.is-error {
   color: #ffd3d0;
+  text-shadow: 0 0 12px rgba(255, 59, 48, 0.18);
 }
 
 .form-status.is-success {
   color: #bff7c7;
+  text-shadow: 0 0 12px rgba(29, 191, 115, 0.18);
 }
 
 .final-cta-box {
